@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="施辰謐的個人電子名片網站，包含關於我、作品事蹟、興趣與聯絡方式。">
+  <title>施辰謐 | 個人電子名片</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="回到首頁">
+      <span class="brand-mark">M</span>
+      <span data-i18n="brand">施辰謐</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主選單">
+      <a href="#about" data-i18n="navAbout">關於我</a>
+      <a href="#work" data-i18n="navWork">事蹟</a>
+      <a href="#gallery" data-i18n="navGallery">靈感</a>
+      <a href="#contact" data-i18n="navContact">聯絡</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" id="langToggle" type="button" aria-label="切換語言">
+        <span data-i18n="langButton">EN</span>
+      </button>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="切換深淺色主題">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-panel" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" data-i18n="heroEyebrow">電子名片 | Student Creator</p>
+        <h1 class="hero-title reveal">
+          <span data-i18n="heroName">施辰謐</span>
+          <span class="title-gradient" data-i18n="heroTag">把感受畫成可以被理解的光。</span>
+        </h1>
+        <p class="hero-text reveal" data-i18n="heroIntro">
+          喜歡畫畫與羽球，正在探索社群媒體焦慮、青少年心理與視覺敘事之間的連結。
+        </p>
+        <div class="hero-actions reveal">
+          <a class="primary-button" href="#contact" data-i18n="ctaContact">聯絡我</a>
+          <a class="ghost-button" href="#work" data-i18n="ctaWork">查看事蹟</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="施辰謐的抽象個人主視覺">
+        <div class="device-frame">
+          <div class="portrait-card">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="portrait-core">
+              <span class="portrait-initial">謐</span>
+              <span class="pulse-ring"></span>
+            </div>
+            <div class="floating-chip chip-art" data-i18n="chipArt">Sketch</div>
+            <div class="floating-chip chip-badminton" data-i18n="chipBadminton">Badminton</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-strip reveal" aria-label="個人亮點數據">
+        <article>
+          <strong data-count="42">0</strong>
+          <span data-i18n="metricSketches">本視覺筆記</span>
+        </article>
+        <article>
+          <strong data-count="18">0</strong>
+          <span data-i18n="metricProjects">次專案練習</span>
+        </article>
+        <article>
+          <strong data-count="96">0</strong>
+          <span data-i18n="metricEnergy">分好奇心能量</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="about section-panel" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="aboutEyebrow">About Mimi</p>
+        <h2 data-i18n="aboutTitle">溫柔但精準地觀察世界。</h2>
+      </div>
+      <div class="about-grid">
+        <article class="glass-card reveal">
+          <h3 data-i18n="aboutCard1Title">人格側寫</h3>
+          <p data-i18n="aboutCard1Text">習慣把日常情緒轉成圖像、色彩與簡短文字，擅長從小細節找到故事。</p>
+        </article>
+        <article class="glass-card reveal">
+          <h3 data-i18n="aboutCard2Title">興趣</h3>
+          <p data-i18n="aboutCard2Text">畫畫、羽球、觀察社群貼文的語氣、整理靈感牆與製作手帳。</p>
+        </article>
+        <article class="glass-card reveal">
+          <h3 data-i18n="aboutCard3Title">目前目標</h3>
+          <p data-i18n="aboutCard3Text">建立一套能協助同學談論焦慮與自我形象的視覺化資料呈現方式。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="work section-panel" id="work">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="workEyebrow">Selected Story</p>
+        <h2 data-i18n="workTitle">雙橡美國教育專案實作</h2>
+        <p data-i18n="workSubtitle">Social Media Anxiety 是她最重視的虛構專題之一。</p>
+      </div>
+
+      <div class="showcase-grid">
+        <article class="feature-card reveal">
+          <span class="card-number">01</span>
+          <h3 data-i18n="feature1Title">研究主題</h3>
+          <p data-i18n="feature1Text">分析青少年在社群平台中面對比較、被觀看、訊息回覆壓力時的情緒變化。</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="card-number">02</span>
+          <h3 data-i18n="feature2Title">作品形式</h3>
+          <p data-i18n="feature2Text">用海報、短影音分鏡、訪談摘要卡與互動式簡報呈現研究洞察。</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="card-number">03</span>
+          <h3 data-i18n="feature3Title">假想成果</h3>
+          <p data-i18n="feature3Text">完成一份校園心理健康提案，並設計匿名情緒回饋牆原型。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="timeline section-panel">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="timelineEyebrow">Mini Timeline</p>
+        <h2 data-i18n="timelineTitle">虛構但完整的人物軌跡。</h2>
+      </div>
+      <div class="timeline-list">
+        <article class="timeline-item reveal">
+          <time>2024</time>
+          <div>
+            <h3 data-i18n="timeline1Title">開始視覺日記</h3>
+            <p data-i18n="timeline1Text">每天用三個顏色記錄心情，累積成一套私人色票。</p>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <time>2025</time>
+          <div>
+            <h3 data-i18n="timeline2Title">羽球社活動企劃</h3>
+            <p data-i18n="timeline2Text">協助設計社團招生活動視覺，讓運動與插畫混在一起。</p>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <time>2026</time>
+          <div>
+            <h3 data-i18n="timeline3Title">社群焦慮專題</h3>
+            <p data-i18n="timeline3Text">把訪談、問卷與插畫整理成能被快速理解的展示作品。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery section-panel" id="gallery">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="galleryEyebrow">Visual Notes</p>
+        <h2 data-i18n="galleryTitle">靈感像資料一樣流動。</h2>
+      </div>
+      <div class="gallery-track" aria-label="靈感卡片">
+        <article class="gallery-card reveal">
+          <span>01</span>
+          <h3 data-i18n="gallery1Title">焦慮地圖</h3>
+          <p data-i18n="gallery1Text">把壓力來源轉成一張可互動的星圖。</p>
+        </article>
+        <article class="gallery-card reveal">
+          <span>02</span>
+          <h3 data-i18n="gallery2Title">羽球速度線</h3>
+          <p data-i18n="gallery2Text">用球路軌跡做出節奏感強烈的動態背景。</p>
+        </article>
+        <article class="gallery-card reveal">
+          <span>03</span>
+          <h3 data-i18n="gallery3Title">手繪介面</h3>
+          <p data-i18n="gallery3Text">將筆觸保留在數位版面裡，讓資訊更有人味。</p>
+        </article>
+        <article class="gallery-card reveal">
+          <span>04</span>
+          <h3 data-i18n="gallery4Title">情緒色票</h3>
+          <p data-i18n="gallery4Text">用顏色紀錄每天的狀態，慢慢看見自己的變化。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact section-panel" id="contact">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="contactEyebrow">Contact</p>
+        <h2 data-i18n="contactTitle">想交換作品、聊專題或打一場羽球。</h2>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card reveal" href="mailto:imimi1029@gmail.com">
+          <span>Email</span>
+          <strong>imimi1029@gmail.com</strong>
+        </a>
+        <a class="contact-card reveal" href="#" aria-label="Instagram 假資料">
+          <span>Instagram</span>
+          <strong>@mimi.draws.fake</strong>
+        </a>
+        <a class="contact-card reveal" href="#" aria-label="Threads 假資料">
+          <span>Threads</span>
+          <strong>@mimi.notes</strong>
+        </a>
+        <a class="contact-card reveal" href="#" aria-label="Line 假資料">
+          <span>LINE</span>
+          <strong>mimi1029.fake</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footerText">© 2026 施辰謐。此網站內容為示範用虛擬資料。</p>
+  </footer>
+</body>
+</html>
